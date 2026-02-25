@@ -1,0 +1,6 @@
+enum EventType {
+    CONCERT
+    CONFERENCE
+    SPORTS
+    FESTIVAL
+}

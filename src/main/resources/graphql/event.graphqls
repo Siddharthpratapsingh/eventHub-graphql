@@ -1,0 +1,40 @@
+type Event {
+  id: ID!
+  name: String!
+  description: String
+  eventStartDate: String
+  eventEndDate: String
+  eventType: EventType
+  venue: Venue
+}
+
+type Query {
+  getAllEvents: [Event]
+  getEventById(id: ID!): Event
+  getEventsByVenueId(id: ID!): [Event]
+  getEventsByUserId(userId: ID!): [Event]
+}
+
+input CreateEventInput {
+  name: String!
+  description: String
+  eventStartDate: String!
+  eventEndDate: String!
+  eventType: String!
+  venueId: ID!
+}
+
+input UpdateEventInput {
+  name: String
+  description: String
+  eventStartDate: String
+  eventEndDate: String
+  eventType: String
+  venueId: ID
+}
+
+type Mutation {
+  createEvent(input: CreateEventInput!): Event!
+  updateEvent(id: ID!, input: UpdateEventInput!): Event!
+  deleteEvent(id: ID!): Event!
+}

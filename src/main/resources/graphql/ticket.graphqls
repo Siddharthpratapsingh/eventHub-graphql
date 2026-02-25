@@ -1,0 +1,24 @@
+type Ticket {
+    id: ID!
+    price: Float!
+    quantity: Int!
+    ticketType: TicketType
+    event: Event!
+    user: User!
+}
+
+input TicketRequest {
+    eventId: ID!
+    userId: ID!
+    quantity: Int!
+    ticketType: String!
+}
+
+extend type Query {
+    getTicketsByUserId(id: ID!): [Ticket]
+}
+
+extend type Mutation {
+    buyTicket(input: TicketRequest!): Ticket!
+    cancelTicket(id: ID!): Ticket!
+}

@@ -1,0 +1,47 @@
+type Venue {
+  id: ID!
+  name: String!
+  addressLine1: String!
+  addressLine2: String
+  city: String!
+  state: String!
+  zipCode: String!
+  country: String!
+  totalSeatingCapacity: Int!
+  venueType: VenueType
+}
+
+extend type Query {
+  getAllVenues: [Venue]
+  getVenue(id: ID!): Venue
+}
+
+input CreateVenueInput {
+  name: String!
+  addressLine1: String!
+  addressLine2: String
+  city: String!
+  state: String!
+  zipCode: String!
+  country: String!
+  totalSeatingCapacity: Int!
+  venueType: String!
+}
+
+input UpdateVenueInput {
+  name: String
+  addressLine1: String
+  addressLine2: String
+  city: String
+  state: String
+  zipCode: String
+  country: String
+  totalSeatingCapacity: Int
+  venueType: String
+}
+
+extend type Mutation {
+  createVenue(input: CreateVenueInput!): Venue!
+  updateVenue(id: ID!, input: UpdateVenueInput!): Venue!
+  deleteVenue(id: ID!): Venue!
+}
